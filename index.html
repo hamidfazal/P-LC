@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lung Cancer - Clinical Pulmonology & Respiratory Medicine Series</title>
+    <style>
+        :root {
+            --primary-color: #1a365d;
+            --primary-light: #2b6cb0;
+            --secondary-color: #2c5282;
+            --accent-color: #d69e2e;
+            --text-main: #2d3748;
+            --text-muted: #718096;
+            --bg-main: #f7fafc;
+            --bg-card: #ffffff;
+            --border-color: #e2e8f0;
+            --success-color: #2f855a;
+            --warning-color: #c05621;
+            --danger-color: #9b2c2c;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.7;
+            color: var(--text-main);
+            background-color: var(--bg-main);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            border-bottom: 5px solid var(--accent-color);
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+        }
+
+        .hero .series-title {
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #ebf8ff;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .hero .tagline {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: #e2e8f0;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Layout Grid */
+        .main-layout {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 30px;
+            margin: 40px auto;
+        }
+
+        /* Sidebar Author Card */
+        .sidebar {
+            position: relative;
+        }
+
+        .author-sticky {
+            position: sticky;
+            top: 30px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-md);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .author-card {
+            text-align: center;
+        }
+
+        .author-img {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--border-color);
+            margin-bottom: 15px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .author-name {
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .author-credentials {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .author-bio {
+            font-size: 0.95rem;
+            text-align: justify;
+            color: var(--text-main);
+            margin-bottom: 20px;
+        }
+
+        .badge-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .badge {
+            background-color: #ebf8ff;
+            color: #2b6cb0;
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+            border: 1px solid #bee3f8;
+        }
+
+        .author-quote {
+            font-size: 0.9rem;
+            font-style: italic;
+            color: var(--secondary-color);
+            border-top: 1px solid var(--border-color);
+            padding-top: 15px;
+        }
+
+        /* Content Styles */
+        .content-section {
+            background: var(--bg-card);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-md);
+            padding: 40px;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            color: var(--secondary-color);
+            margin-top: 25px;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        p {
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        /* Feature Boxes */
+        .highlight-box {
+            background-color: #f7fafc;
+            border-left: 4px solid var(--primary-light);
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 25px 0;
+        }
+
+        .clinical-scenario {
+            background-color: #f0f4f8;
+            border-left: 4px solid var(--secondary-color);
+            padding: 25px;
+            border-radius: 0 8px 8px 0;
+            margin: 25px 0;
+            font-style: normal;
+        }
+
+        .clinical-scenario-title {
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        .reasoning-box {
+            background-color: #fffaf0;
+            border-left: 4px solid var(--accent-color);
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 25px 0;
+        }
+
+        .reasoning-box h4 {
+            color: #dd6b20;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .pearl-card {
+            background-color: #f0fff4;
+            border: 1px solid #c6f6d5;
+            border-left: 4px solid var(--success-color);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+        }
+
+        .pearl-card h4 {
+            color: var(--success-color);
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .pitfall-box {
+            background-color: #fff5f5;
+            border: 1px solid #fed7d7;
+            border-left: 4px solid var(--danger-color);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+        }
+
+        .pitfall-box h4 {
+            color: var(--danger-color);
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        /* Tables */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            margin: 25px 0;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 16px;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-color);
+            background-color: #ffffff;
+            vertical-align: top;
+        }
+
+        tr:nth-child(even) td {
+            background-color: #f7fafc;
+        }
+
+        /* Algorithms */
+        .algorithm-node {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            box-shadow: var(--shadow-sm);
+            border-left: 4px solid var(--primary-light);
+        }
+
+        .algorithm-step {
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        /* Unordered lists styling */
+        .content-section ul, .content-section ol {
+            margin-left: 25px;
+            margin-bottom: 20px;
+        }
+
+        .content-section li {
+            margin-bottom: 8px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+            border-top: 4px solid var(--accent-color);
+            font-size: 0.95rem;
+        }
+
+        footer p {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+            .author-sticky {
+                position: static;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="container">
+            <p class="series-title">Clinical Pulmonology & Respiratory Medicine Series</p>
+            <h1>Lung Cancer</h1>
+            <p class="tagline">"Understanding Respiratory Medicine Through Clinical Reasoning, Evidence, and Compassionate Care"</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="main-layout">
+            
+            <!-- Sidebar with Author Profile Card -->
+            <aside class="sidebar">
+                <div class="author-sticky">
+                    <div class="card author-card">
+                        <img src="https://i.ibb.co/YFQ2M7Jp/IMG-20230818-WA0013.jpg" alt="Dr. Hamid Fazal" class="author-img">
+                        <h2 class="author-name">Dr. Hamid Fazal</h2>
+                        <p class="author-credentials">MBBS, MD, ECFMG Certified, PGD (Nutrition)</p>
+                        <p class="author-bio">
+                            Dr. Hamid Fazal is a physician with interests spanning Internal Medicine, Pulmonology, Critical Care Medicine, Neuropsychiatry, Community Mental Health, Cognitive Aging, Dementia, Chronic Kidney Disease, Dialysis Care, Clinical Nutrition, and Medical Education. His educational philosophy emphasizes bedside medicine, clinical reasoning, evidence-based practice, and compassionate patient-centered care. Through this series, he aims to bridge theoretical knowledge with real-world medicine, helping learners understand not only what to do but why clinicians make decisions.
+                        </p>
+                        <div class="badge-container">
+                            <span class="badge">Internal Medicine</span>
+                            <span class="badge">Pulmonology</span>
+                            <span class="badge">Respiratory Medicine</span>
+                            <span class="badge">Critical Care Medicine</span>
+                            <span class="badge">Clinical Reasoning</span>
+                            <span class="badge">Medical Education</span>
+                            <span class="badge">CKD & Dialysis Care</span>
+                            <span class="badge">Clinical Nutrition</span>
+                            <span class="badge">Community Mental Health</span>
+                        </div>
+                        <p class="author-quote">"Understanding respiratory medicine through clinical reasoning, evidence, and compassionate care."</p>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="content">
+
+                <!-- Learning Objectives -->
+                <section class="content-section">
+                    <h2>Learning Objectives</h2>
+                    <p>By the end of this module, the clinician should be equipped to:</p>
+                    <ul>
+                        <li>Differentiate between the clinical presentations and biological behaviors of non-small cell lung cancer (NSCLC) and small cell lung cancer (SCLC).</li>
+                        <li>Formulate a comprehensive diagnostic and staging pathway utilizing advanced imaging, invasive techniques, and physiologic testing.</li>
+                        <li>Apply clinical reasoning to identify diagnostic traps, subtle paraneoplastic syndromes, and critical emergencies such as Superior Vena Cava (SVC) Syndrome.</li>
+                        <li>Implement evidence-based management algorithms tailored to individual patient presentation, functional metrics, and tumor molecular profiling.</li>
+                    </ul>
+                </section>
+
+                <!-- Clinical Introduction -->
+                <section class="content-section">
+                    <h2>Clinical Introduction</h2>
+                    <p>Lung cancer remains the leading cause of cancer-related mortality globally. For the practicing pulmonologist, encounters with thoracic malignancies represent an intricate intersection of diagnostic precision, physiology appraisal, oncological staging, and sensitive patient communication. Unlike many chronic airway diseases where structural deficits remain relatively stable over months, malignant transformations within the pulmonary parenchyma demand swift, accurate, and deeply calculated medical intervention.</p>
+
+                    <div class="clinical-scenario">
+                        <div class="clinical-scenario-title">Clinical Scenario</div>
+                        <p>A 64-year-old gentleman, with a 45 pack-year smoking history, presents to the outpatient pulmonary clinic complaining of a persistent cough that has progressively worsened over the last three months. Initially attributed to a "smoker's cough," it has recently become streaked with blood on three separate occasions. He notes a unintentional 14-lb weight loss over the same period and subtle right-sided chest discomfort. On exam, breath sounds are faintly diminished in the right upper lung field. No clubbing or peripheral adenopathy is appreciated.</p>
+                    </div>
+                    <p>This presentation represents a classic bedside diagnostic challenge. To the experienced clinician, this is not merely a cough; it is an investigation into structural encroachment, parenchymal destruction, and systemic metabolic signaling. The diagnostic strategy must map out the anatomy of the lesion while simultaneously staging the biology of the patient.</p>
+                </section>
+
+                <!-- Anatomy and Physiology Review -->
+                <section class="content-section">
+                    <h2>Anatomy and Physiology Review</h2>
+                    <p>The tracheobronchial tree guides our structural understanding of lung cancer phenotypes. Central lesions typically arise from the primary, lobar, or segmental bronchi. These large-caliber airways are lined by pseudostratified ciliated columnar epithelium, heavily interspersed with neuroendocrine cells and mucus-secreting structures. Malignancies arising centrally often prompt early bronchial occlusion, leading to subsegmental or lobar atelectasis, post-obstructive pneumonitis, and early hemoptysis due to the high-pressure bronchial arterial supply backing these structural regions.</p>
+                    <p>Conversely, the peripheral lung zones transition into terminal bronchioles and alveoli, predominantly composed of Type I and Type II pneumocytes. Peripheral malignancies frequently grow silently within these expansive alveolar networks without causing early airway obstruction or coughing reflexes, often presenting as incidental solitary pulmonary nodules on imaging. Understanding this anatomic distribution dictates our selection of diagnostic modalities—central tumors are readily accessible via traditional flexible bronchoscopy, whereas peripheral lesions frequently require navigation bronchoscopy or transthoracic transthoracic needle aspiration.</p>
+                    <p>From a physiological perspective, a primary tumor alters the ventilation-perfusion ratio ($\dot{V}/\dot{Q}$). A centrally obstructing lesion stops regional ventilation while perfusion from the pulmonary circulation initially persists, creating an intrapulmonary shunt. Over time, regional hypoxic pulmonary vasoconstriction attempts to divert blood flow to well-ventilated segments, minimizing systemic hypoxemia. However, if the underlying lung tissue is already compromised by emphysema or chronic bronchitis, this adaptive mechanism is blunted, predisposing the patient to rapid respiratory reserve exhaustion during acute stressors or surgical resections.</p>
+                </section>
+
+                <!-- Epidemiology and Risk Factors -->
+                <section class="content-section">
+                    <h2>Epidemiology and Risk Factors</h2>
+                    <p>Tobacco smoking remains the dominant risk factor, accounting for approximately 85% of all lung cancer diagnoses. The relationship exhibits a strict dose-dependent curve, calculated via pack-years, reflecting the cumulative burden of inhaled carcinogens like polycyclic aromatic hydrocarbons and nitrosamines. Crucially, the risk drops substantially after smoking cessation but never completely returns to baseline levels compared to a lifetime non-smoker.</p>
+                    <p>Environmental and occupational exposures play an essential synergistic role. Radon gas, a naturally occurring decay product of uranium found in soil and bedrock, is the second leading cause of lung cancer overall and the primary cause among non-smokers. Asbestos exposure introduces an exponential increase in bronchogenic carcinoma risk when combined with tobacco use, far exceeding the additive sum of both separate risks. Additional occupational hazards include inhaled arsenic, chromium, nickel, and diesel exhaust. Genetic polymorphisms altering cytochrome P450 metabolism and inherited DNA repair deficiencies further modulate individual susceptibility to these environmental insults.</p>
+                </section>
+
+                <!-- Pathophysiology -->
+                <section class="content-section">
+                    <h2>Pathophysiology</h2>
+                    <p>The operational framework of lung cancer classification divides into two broad categories based on histological appearance, biological behavior, and distinct therapeutic paradigms: Non-Small Cell Lung Cancer (NSCLC), which comprises roughly 85% of cases, and Small Cell Lung Cancer (SCLC), accounting for the remaining 15%.</p>
+                    
+                    <h3>Non-Small Cell Lung Cancer Subtypes</h3>
+                    <ul>
+                        <li><strong>Adenocarcinoma:</strong> Currently the most common histological variant, frequently located in the peripheral lung zones. It arises from mucus-secreting glandular epithelial cells. Adenocarcinoma is the most common subtype identified in lifetime non-smokers and women. It is highly characterized by specific oncogenic driver mutations, including epidermal growth factor receptor (EGFR) mutations, anaplastic lymphoma kinase (ALK) translocations, and ROS1 proto-oncogene rearrangements.</li>
+                        <li><strong>Squamous Cell Carcinoma:</strong> Characteristically located centrally within the major airways. It develops through a predictable pathway of squamous metaplasia and dysplasia of the bronchial mucosa, almost exclusively linked to heavy tobacco use. Histologically, it is defined by intercellular bridges and prominent keratin pearl formation. These tumors are prone to central necrosis, leading to cavitary lesions on chest radiographs.</li>
+                        <li><strong>Large Cell Carcinoma:</strong> A diagnosis of exclusion representing poorly differentiated, sheets of large, atypical cells lacking clear glandular or squamous differentiation features. They behave aggressively, demonstrating rapid growth kinetics and early widespread systemic dissemination.</li>
+                    </ul>
+
+                    <h3>Small Cell Lung Cancer</h3>
+                    <p>Small Cell Lung Cancer represents a distinct clinical entity arising from bronchial neuroendocrine cells. Characterized by a remarkably rapid doubling time, high growth fraction, and early, microscopic hematogenous spread, it is almost universally metastatic at the time of initial clinical presentation. Histopathology reveals sheets of small, round-to-oval cells with minimal cytoplasm, ill-defined cell borders, finely granular chromatin ("salt and pepper"), and prominent nuclear molding. SCLC is intimately tied to profound paraneoplastic syndromes due to its neuroendocrine origin, frequently secreting bioactive peptides like antidiuretic hormone (ADH) and adrenocorticotropic hormone (ACTH).</p>
+                </section>
+
+                <!-- Clinical Presentation -->
+                <section class="content-section">
+                    <h2>Clinical Presentation</h2>
+                    <p>The clinical manifestations of lung cancer are protean, reflecting local tumor growth, regional intrathoracic invasion, systemic metastatic disease, or paraneoplastic phenomena.</p>
+                    
+                    <h3>Local and Regional Structural Intruders</h3>
+                    <p>A persistent, progressive change in a baseline smoker's cough warrants urgent attention. Hemoptysis, even if presenting as minor intermittent streaks of blood, indicates mucosal erosion and requires definitive diagnostic visualization. Central lesions can produce localized wheezing or stridor that fails to clear with bronchodilators, a critical sign often misdiagnosed as new-onset adult asthma. Dyspnea can stem from broad mechanisms: pleural effusion development, major airway collapse, or phrenic nerve compression resulting in elevated, paradoxical diaphragmatic motion.</p>
+                    
+                    <h3>Thoracic Invasion Syndromes</h3>
+                    <ul>
+                        <li><strong>Superior Vena Cava (SVC) Syndrome:</strong> Compression or direct invasion of the low-pressure superior vena cava by right-sided central tumors or extensive mediastinal lymphadenopathy. Patients present with progressive facial congestion, upper extremity edema, prominent collateral venous patterns across the chest wall, and dyspnea. This represents an emergent indication for imaging and rapid treatment stabilization.</li>
+                        <li><strong>Pancoast Tumor (Superior Sulcus Tumor):</strong> Malignancies arising in the extreme apex of the lung, typically squamous cell carcinoma or adenocarcinoma. These lesions invade the brachial plexus (inferior trunk, C8-T2 roots) and the cervical sympathetic chain. The classic presentation includes severe, unrelenting shoulder pain radiating down the ulnar aspect of the arm, coupled with <strong>Horner's Syndrome</strong> (ipsilateral ptosis, miosis, and anhidrosis).</li>
+                    </ul>
+
+                    <div class="pearl-card">
+                        <h4>Clinical Pearl: The Changing Cough</h4>
+                        <p>Never reassure a long-term smoker that their cough is simply "smoker's bronchitis" without objective imaging. Any new cough lasting longer than three weeks, or a distinct change in the character, frequency, or productivity of a chronic cough, requires high-resolution thoracic evaluation. Catching a central lesion before it achieves complete lobar occlusion completely alters the therapeutic timeline and resectability odds.</p>
+                    </div>
+                </section>
+
+                <!-- Clinical Reasoning Section -->
+                <section class="content-section">
+                    <h2>Clinical Reasoning Section</h2>
+                    <p>Experienced pulmonologists approach suspected lung cancer with two concurrent mental tracks: <strong>where is the tumor mapping anatomically?</strong> and <strong>what is it doing to the patient biologically?</strong> Diagnostic traps often manifest when clinicians fixate purely on the respiratory tract, missing subtle systemic clues or paraneoplastic signals that point to specific underlying histologies.</p>
+
+                    <div class="reasoning-box">
+                        <h4>Oncological Cognitive Traps: Paraneoplastic Guidance</h4>
+                        <p>When a patient with an undiagnosed lung mass presents with profound lethargy, confusion, and a corrected serum calcium level of 13.5 mg/dL, clinical reasoning should point directly toward a central <strong>Squamous Cell Carcinoma</strong>. This presentation reflects the secretion of Parathyroid Hormone-related Peptide (PTHrP), which stimulates osteoclastic bone resorption. Conversely, if a patient presents with severe euvolemic hyponatremia due to the Syndrome of Inappropriate Antidiuretic Hormone (SIADH), or develops proximal muscle weakness that improves with repeated activity (Lambert-Eaton Myasthenic Syndrome), the clinician should prioritize evaluation for <strong>Small Cell Lung Cancer</strong>. Recognizing these paraneoplastic patterns guides early, targeted staging and safe diagnostic biopsies.</p>
+                    </div>
+                </section>
+
+                <!-- Differential Diagnosis -->
+                <section class="content-section">
+                    <h2>Differential Diagnosis</h2>
+                    <p>Not every pulmonary mass or solitary nodule represents a primary lung malignancy. In practice, a structured differential framework prevents premature diagnostic closure and misdiagnosis.</p>
+
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Differential Diagnosis</th>
+                                    <th>Distinguishing Clinical Features</th>
+                                    <th>Radiographic / Laboratory Clues</th>
+                                    <th>Definitive Diagnostic Approach</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Primary Lung Carcinoma</strong></td>
+                                    <td>Older age, heavy smoking history, progressive weight loss, hemoptysis.</td>
+                                    <td>Spiculated mass, irregular borders, mediastinal adenopathy, rapid growth.</td>
+                                    <td>Tissue biopsy (bronchoscopy, EBUS, or TTNA) with histopathology.</td>
+                                ]</tr>
+                                <tr>
+                                    <td><strong>Pulmonary Metastasis</strong></td>
+                                    <td>History of extrapulmonary cancer (colorectal, renal, breast, melanoma).</td>
+                                    <td>Multiple, well-circumscribed bilateral nodules ("cannonball lesions"), peripheral predominance.</td>
+                                    <td>Histological review matching primary site with specific immunohistochemical stains.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Infectious Granuloma (TB / Fungal)</strong></td>
+                                    <td>Endemic region exposure, fever, night sweats, positive interferon-gamma release assay.</td>
+                                    <td>Smooth or dense calcification (concentric, popcorn pattern), upper lobe cavitation common.</td>
+                                    <td>Sputum acid-fast bacilli cultures, tissue staining for fungal elements or caseating granulomas.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Lung Abscess</strong></td>
+                                    <td>Predisposition to aspiration (altered consciousness, poor dentition), acute fever, foul sputum.</td>
+                                    <td>Thick-walled cavity containing a distinct air-fluid level surrounded by consolidative changes.</td>
+                                    <td>Sputum and blood cultures, response to prolonged targeted antimicrobial therapy.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Granulomatosis with Polyangiitis</strong></td>
+                                    <td>Multisystem involvement (sinusitis, hematuria, palpable purpura, epistaxis).</td>
+                                    <td>Multiple cavitary nodules or masses that can change position or size over short intervals.</td>
+                                    <td>Positive c-ANCA (PR3 antibodies), biopsy of affected sinus, lung, or renal tissue.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Diagnostic Approach -->
+                <section class="content-section">
+                    <h2>Diagnostic Approach</h2>
+                    <p>The diagnostic pathway requires a logical sequence of imaging, tissue sampling, and physiological mapping to safely and accurately stage the disease process.</p>
+                    
+                    <h3>Imaging Strategies</h3>
+                    <p>While a standard Chest X-ray is often the initial study that reveals an abnormality, it lacks the resolution to characterize lesions accurately. A Contrast-Enhanced Computed Tomography (CT) scan of the chest and upper abdomen represents the baseline standard. It evaluates tumor size, borders, relationship to major structures, and visualizes the adrenal glands and liver—common sites for early metastatic spread.</p>
+                    <p>For non-small cell lung cancer staging, a Positron Emission Tomography-Computed Tomography (PET-CT) scan using 18F-fluorodeoxyglucose (FDG) is critical. It evaluates metabolic activity within the primary mass and identifies occult mediastinal or distant nodal involvement. Brain Magnetic Resonance Imaging (MRI) with contrast is recommended for patients with confirmed NSCLC (except early Stage IA) and all SCLC cases due to the high propensity of these malignancies to metastasize to the central nervous system, often silently.</p>
+
+                    <h3>Tissue Acquisition and Mediastinal Staging</h3>
+                    <p>Tissue is paramount to define histology and perform molecular testing. The selection of the sampling method is dictated by the tumor's anatomical location:</p>
+                    <ul>
+                        <li><strong>Flexible Bronchoscopy:</strong> Ideal for central masses, allowing direct visualization, endobronchial biopsy, and brushings.</li>
+                        <li><strong>Endobronchial Ultrasound-Guided Transbronchial Needle Aspiration (EBUS-TBNA):</strong> The gold-standard minimally invasive technique for staging mediastinal and hilar lymph nodes (N1, N2, N3 stations). Accurate nodal staging is critical, as N2 involvement shifts management from primary surgical resection to multimodality chemoradiation in NSCLC.</li>
+                        <li><strong>Transthoracic Needle Aspiration (TTNA):</strong> Computed tomography-guided peripheral lung biopsy, highly effective for peripheral nodules, carrying a higher risk of pneumothorax that requires close post-procedure monitoring.</li>
+                    </ul>
+
+                    <h3>Physiologic Staging for Surgical Candidacy</h3>
+                    <p>Discovering a resectable tumor is meaningless if the patient cannot tolerate the lung resection physiologically. Prior to scheduling a lobectomy or pneumonectomy, rigorous Pulmonary Function Testing (PFT) is mandatory. We calculate the Forced Expiratory Volume in 1 second ($FEV_1$) and the Diffusion Capacity of the Lung for Carbon Monoxide ($DL_{CO}$). If the predicted postoperative (ppo) values ($ppoFEV_1$ and $ppoDL_{CO}$) are both greater than 60%, the patient is cleared for resection from a pulmonary perspective. If values fall below 40%, advanced Cardiopulmonary Exercise Testing (CPET) is required to determine maximum oxygen consumption ($\dot{V}O_{2}max$).</p>
+                </section>
+
+                <!-- Severity Assessment and Risk Stratification -->
+                <section class="content-section">
+                    <h2>Severity Assessment and Risk Stratification</h2>
+                    <p>Staging defines severity, guides prognosis, and dictates therapeutic strategies. NSCLC and SCLC utilize completely different risk stratification schemas based on their unique biological characteristics.</p>
+                    
+                    <h3>NSCLC: TNM Staging Framework (8th Edition)</h3>
+                    <p>NSCLC uses the anatomical TNM classification based on three core parameters:</p>
+                    <ul>
+                        <li><strong>T (Tumor):</strong> Size, location, and depth of invasion into adjacent structures (pleura, chest wall, mediastinum).</li>
+                        <li><strong>N (Nodes):</strong> Regional lymph node involvement. N1 involves ipsilateral hilar nodes; N2 involves ipsilateral mediastinal nodes; N3 involves contralateral mediastinal, contralateral hilar, or supraclavicular nodes.</li>
+                        <li><strong>M (Metastasis):</strong> M1a indicates intrathoracic metastasis (pleural effusion, separate tumor nodule in contralateral lung); M1b represents a single extrathoracic metastasis; M1c indicates multiple extrathoracic organs involved.</li>
+                    </ul>
+
+                    <h3>SCLC: Veterans Administration Lung Study Group (VALG) Staging</h3>
+                    <p>Because SCLC spreads early, the classic TNM system is less practical for rapid clinical stratification. Instead, it is divided into two operational stages:</p>
+
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>SCLC Stage</th>
+                                    <th>Anatomical Definition</th>
+                                    <th>Clinical Extent and Therapeutic Aim</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Limited-Stage (LS-SCLC)</strong></td>
+                                    <td>Tumor confined to one hemithorax, mediastinum, and ipsilateral supraclavicular nodes.</td>
+                                    <td>Can be safely encompassed within a single, tolerable radiation therapy port. Managed with curative intent using concurrent chemoradiation.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Extensive-Stage (ES-SCLC)</strong></td>
+                                    <td>Disease has spread beyond the boundaries of a single hemithorax. Common sites include brain, liver, bone, and bone marrow.</td>
+                                    <td>Demonstrates widespread hematogenous dissemination. Pleural effusions containing malignant cells automatically classify as extensive stage. Managed with systemic palliative chemo-immunotherapy.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Management Approach -->
+                <section class="content-section">
+                    <h2>Management Approach</h2>
+                    <p>Treatment decisions are made through a multidisciplinary tumor board, integrating staging, performance status, and molecular features.</p>
+                    
+                    <h3>Non-Small Cell Lung Cancer (NSCLC) Treatment Schema</h3>
+                    <ul>
+                        <li><strong>Early Stage (Stage I and II):</strong> Surgical resection via lobectomy with systematic mediastinal lymph node dissection is the treatment of choice for eligible patients. For those medically inoperable due to poor pulmonary reserve, Stereotactic Body Radiation Therapy (SBRT) provides excellent localized tumor control.</li>
+                        <li><strong>Locoregionally Advanced (Stage III):</strong> Typically represents unresectable disease if multi-station N2 mediastinal nodal involvement is confirmed. Management centers on definitive concurrent chemoradiation (platinum-based doublet chemotherapy combined with thoracic radiation), followed by consolidation immunotherapy with durvalumab for patients whose disease has not progressed.</li>
+                        <li><strong>Advanced / Metastatic (Stage IV):</strong> Management is guided by molecular testing. In patients whose tumors harbor actionable driver mutations (EGFR, ALK, ROS1), first-line therapy utilizes targeted tyrosine kinase inhibitors (e.g., osimertinib for EGFR, alectinib for ALK), which offer superior progression-free survival compared to traditional cytotoxic options. For tumors lacking driver mutations, treatment is guided by PD-L1 expression levels; high expression (TPS $\ge$ 50%) is managed with first-line pembrolizumab immunotherapy alone or combined with chemotherapy doublets.</li>
+                    </ul>
+
+                    <h3>Small Cell Lung Cancer (SCLC) Treatment Schema</h3>
+                    <ul>
+                        <li><strong>Limited-Stage:</strong> Treated with curative intent utilizing concurrent cisplatin/etoposide chemotherapy and thoracic radiation therapy. For patients achieving a complete or near-complete response, <strong>Prophylactic Cranial Irradiation (PCI)</strong> is offered to reduce the incidence of symptomatic brain metastases and improve overall survival.</li>
+                        <li><strong>Extensive-Stage:</strong> Systemic management utilizing a combination of platinum-doublet chemotherapy (cisplatin or carboplatin plus etoposide) paired with immune checkpoint inhibitors (durvalumab or atezolizumab). While initially responsive to therapy, recurrence is common, shifting the focus toward palliative care and symptom management.</li>
+                    </ul>
+                </section>
+
+                <!-- Stepwise Clinical Algorithm -->
+                <section class="content-section">
+                    <h2>Stepwise Clinical Algorithm</h2>
+                    <p>A structured approach to evaluating and managing a suspected pulmonary malignancy in clinical practice:</p>
+                    
+                    <div class="algorithm-node">
+                        <div class="algorithm-step">Step 1: Clinical and Radiographic Suspicion</div>
+                        <p>Identify suspicious findings on Chest X-ray or CT (spiculated mass, expanding nodule). Obtain a detailed smoking, occupational, and symptom history. Assess for systemic signs or paraneoplastic symptoms.</p>
+                    </div>
+
+                    <div class="algorithm-node">
+                        <div class="algorithm-step">Step 2: Tissue Diagnosis & Anatomic Staging</div>
+                        <p>Order a contrast chest/abdominal CT and PET-CT scan. Select the optimal, least invasive approach to obtain tissue based on tumor location: flexible bronchoscopy for central lesions, EBUS-TBNA for mediastinal lymphadenopathy, or CT-guided TTNA for peripheral lesions.</p>
+                    </div>
+
+                    <div class="algorithm-node">
+                        <div class="algorithm-step">Step 3: Histological and Molecular Profiling</div>
+                        <p>Differentiate between NSCLC and SCLC on pathology. For NSCLC adenocarcinoma, immediately request molecular biomarker testing (EGFR, ALK, ROS1, BRAF) and check PD-L1 expression levels via immunohistochemistry.</p>
+                    </div>
+
+                    <div class="algorithm-node">
+                        <div class="algorithm-step">Step 4: Physiological and Resection Evaluation</div>
+                        <p>For NSCLC cases without distant metastases, perform full Pulmonary Function Tests ($FEV_1$, $DL_{CO}$). Calculate the predicted postoperative values ($ppoFEV_1$, $ppoDL_{CO}$). Clear for surgical resection if values exceed 60%; refer for CPET if values fall below 40%.</p>
+                    </div>
+
+                    <div class="algorithm-node">
+                        <div class="algorithm-step">Step 5: Multidisciplinary Therapeutic Deployment</div>
+                        <p>Present the case at the tumor board. Initiate surgery or SBRT for early NSCLC, concurrent chemoradiation followed by durvalumab for Stage III NSCLC, or targeted inhibitors/immunotherapy for Stage IV. Manage SCLC with chemoradiation (limited) or systemic chemo-immunotherapy (extensive).</p>
+                    </div>
+                </section>
+
+                <!-- Common Pitfalls -->
+                <section class="content-section">
+                    <h2>Common Pitfalls</h2>
+                    <div class="pitfall-box">
+                        <h4>Diagnostic and Therapeutic Errors in Thoracic Oncology</h4>
+                        <ul>
+                            <li><strong>Premature Closure on "Resolving Pneumonia":</strong> Treating a non-resolving segmental consolidation with repeated courses of antibiotics without ordering a follow-up chest CT. Central airway occlusion by an endobronchial tumor can mimic recurring bacterial pneumonia.</li>
+                            <li><strong>Inadequate Biopsy Tissue for Biomarkers:</strong> Performing fine-needle aspiration (FNA) that yields cytological evidence of adenocarcinoma but provides insufficient tissue architecture for critical molecular sequencing (EGFR, ALK, PD-L1). Always maximize tissue core acquisition when feasible.</li>
+                            <li><strong>Misinterpreting PET Avidity in Granulomatous Disease:</strong> Assuming any intensely FDG-avid mediastinal lymph node represents metastatic lung cancer. In regions endemic for tuberculosis, histoplasmosis, or coccidioidomycosis, active granulomatous inflammation can show high metabolic activity, mimicking metastatic disease and requiring cytological confirmation via EBUS-TBNA.</li>
+                            <li><strong>Omitting Brain Imaging in Small Cell Lung Cancer:</strong> Initiating systemic therapy for SCLC without obtaining baseline contrast-enhanced brain imaging. Asymptomatic brain metastases are highly prevalent in SCLC and alter the immediate radiation timeline.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Take-Home Messages -->
+                <section class="content-section">
+                    <h2>Take-Home Messages</h2>
+                    <div class="highlight-box" style="border-left-color: var(--primary-color);">
+                        <ol>
+                            <li><strong>Histology Dictates Management:</strong> Lung cancer management splits into two distinct clinical paradigms: NSCLC, which requires detailed anatomical staging and molecular profiling, and SCLC, an aggressive neuroendocrine malignancy requiring rapid systemic therapy.</li>
+                            <li><strong>"Tissue is Gold":</strong> Tissue samples must be sufficient not only to determine the histological subtype but also to complete essential molecular testing for driver mutations.</li>
+                            <li><strong>EBUS Has Revolutionized Staging:</strong> Endobronchial ultrasound (EBUS-TBNA) provides a safe, minimally invasive approach for systematic mediastinal nodal staging, replacing more invasive surgical mediastinoscopy.</li>
+                            <li><strong>Physiology Must Match Resectability:</strong> A tumor may be anatomically resectable, but surgical management requires that the patient's post-operative pulmonary reserve ($ppoFEV_1$ and $ppoDL_{CO}$) can safely tolerate the resection.</li>
+                            <li><strong>Recognize Oncologic Emergencies Early:</strong> Stay vigilant for acute presentations of superior vena cava syndrome, spinal cord compression, or severe paraneoplastic metabolic imbalances.</li>
+                            <li><strong>Compassionate Care is Central:</strong> Beyond survival statistics, effective management requires early palliative integration, proactive symptom control, smoking cessation support, and sensitive communication.</li>
+                        </ol>
+                    </div>
+                </section>
+
+                <!-- References and Further Reading -->
+                <section class="content-section">
+                    <h2>References and Further Reading</h2>
+                    <ul>
+                        <li><strong>National Comprehensive Cancer Network (NCCN):</strong> Clinical Practice Guidelines in Oncology: Non-Small Cell Lung Cancer and Small Cell Lung Cancer (Current Updates).</li>
+                        <li><strong>The IASLC Staging System for Lung Cancer:</strong> Editorial updates and structural breakdowns of the 8th Edition TNM classification parameters.</li>
+                        <li><strong>Landmark Trial (PACIFIC):</strong> Antonia SJ, et al. Durvalumab after Chemoradiotherapy in Stage III Non-Small-Cell Lung Cancer. <em>New England Journal of Medicine</em>, 2017.</li>
+                        <li><strong>Landmark Trial (FLAURA):</strong> Soria JC, et al. Osimertinib in Untreated EGFR-Mutated Advanced Non-Small-Cell Lung Cancer. <em>New England Journal of Medicine</em>, 2018.</li>
+                        <li><strong>Fishman's Pulmonary Diseases and Disorders:</strong> Grippi MA, et al. Section on Thoracic Malignancies and Neoplastic Disease Management.</li>
+                    </ul>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="container">
+            <p><strong>Dr. Hamid Fazal's Clinical Pulmonology & Respiratory Medicine Series</strong></p>
+            <p>Advancing Medical Education through Clinical Reasoning, Evidence, and Compassionate Care.</p>
+            <p style="font-size: 0.8rem; color: #a0aec0; margin-top: 15px;">&copy; 2026 Dr. Hamid Fazal. Open Educational Resource for Medical Professionals and Students.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
+
